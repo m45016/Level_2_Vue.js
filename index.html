@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Shopping List App</title>
 </head>
 <body>
   <div id="shopping-list">
-    <h1>{{header}}</h1>
-    <input type="text" v-model="header">
+    <h1>{{header || 'Welcome'}}</h1>
   </div>
   <script src="vue.global.js"></script>
   <script>
     const shoppingList = Vue.createApp({
       data(){
         return {
-          header: "Vue is ready to party"
+          header: "Shopping List App"
         }
       }
     }).mount('#shopping-list');
