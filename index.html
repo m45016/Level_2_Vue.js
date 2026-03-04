@@ -29,7 +29,7 @@
     </form>
     <p v-if="items.length === 0">Nice job! You've bought all your items!</p>
     <ul>
-      <li v-for="item in items" @click="togglePurchased(item)" :class="{'text-decoration-line-through': item.purchased, 'text-warning': item.highPriority}" :key="item.id">{{item.label}}</li>
+      <li v-for="item in reversedItems" @click="togglePurchased(item)" :class="{'text-decoration-line-through': item.purchased, 'text-warning': item.highPriority}" :key="item.id">{{item.label}}</li>
     </ul>
   </div>
   <script src="vue.global.js"></script>
@@ -46,6 +46,11 @@
             {id: 2, label: "2 board games", purchased: true, highPriority: false},
             {id: 3, label: "20 cups", purchased: false, highPriority: true}
           ]
+        }
+      },
+      computed:{
+        reversedItems(){
+          return [...this.items].reverse();
         }
       },
       methods:{
