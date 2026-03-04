@@ -9,7 +9,7 @@
 <body class="m-2">
   <div id="shopping-list">
     <h1>{{header || 'Welcome'}}</h1>
-    <form class="add-item-form d-flex gap-2" @submit.prevent="items.push({id: items.length + 1, label: newItem})">
+    <form class="add-item-form d-flex gap-2" @submit.prevent="saveItem">
       <input type="text" v-model.trim="newItem" placeholder="Add an item">
       <label>
         <input type="checkbox" v-model="newItemHighPriority"> High Priority
@@ -35,6 +35,12 @@
             {id: 2, label: "2 board games"},
             {id: 3, label: "20 cups"}
           ]
+        }
+      },
+      methods:{
+        saveItem(){
+          this.items.push({id: this.items.length + 1, label: this.newItem});
+          this.newItem = '';
         }
       }
     }).mount('#shopping-list');
